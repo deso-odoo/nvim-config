@@ -60,4 +60,6 @@ return require('packer').startup(function(use)
       end
   }
   use 'APZelos/blamer.nvim'
+  use 'sbdchd/neoformat'
+  use 'github/copilot.vim'
 end)
