@@ -18,4 +18,29 @@ require'nvim-treesitter.configs'.setup {
     -- Instead of true it can also be a list of languages
     additional_vim_regex_highlighting = false,
   },
+
+  textobjects = {
+    select = {
+      enable = true,
+      lookahead = true,
+
+      keymaps = {
+        -- Select function
+        ["af"] = "@function.outer",
+        ["if"] = "@function.inner",
+
+        -- Select blocks
+        ["ab"] = "@block.outer",
+        ["ib"] = "@block.inner",
+
+        -- calls (THIS is what you want)
+        ["ac"] = "@call.outer",
+        ["ic"] = "@call.inner",
+        
+        -- statements (THIS ONE)
+        ["as"] = "@statement.outer",
+        ["is"] = "@statement.inner",
+      },
+    },
+  },
 }

@@ -7,6 +7,11 @@ local function get_visual_selection()
     return text
 end
 vim.keymap.set('n', '<leader>pf', builtin.find_files, {})
+vim.keymap.set('n', '<leader>ff', function()
+    builtin.find_files({
+        find_command = { 'fd', '--type', 'f', '--strip-cwd-prefix', '--search-path', '.', '--base-name' }
+    })
+end, {})
 vim.keymap.set('n', '<C-p>', builtin.git_files, {})
 --vim.keymap.set('n', '<leader>ps', function()
 --	builtin.grep_string({ search = vim.fn.input("Grep > ") });
@@ -17,5 +22,9 @@ vim.keymap.set({'n', 'v'}, '<leader>ps', function()
     else
         search_term = vim.fn.input("Grep > ")
     end
-    builtin.grep_string({ search = search_term })
+    builtin.grep_string({
+        search = search_term,
+        layout_strategy = 'vertical',
+        layout_config = { width = 0.8 },
+    })
 end)
