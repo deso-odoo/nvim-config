@@ -64,6 +64,12 @@ require("lazy").setup({
         },
     },
 
+    -- Odoo language server config (provides lsp/odoo_ls.lua; enabled in
+    -- after/plugin/lsp.lua). The plugin doesn't ship the server: the binary
+    -- and typeshed are unpacked from https://github.com/odoo/odoo-ls/releases
+    -- into ~/.local/share/nvim/odoo/.
+    "odoo/odoo-neovim",
+
     {
         "lewis6991/gitsigns.nvim",
         dependencies = { "nvim-lua/plenary.nvim" },
@@ -100,7 +106,15 @@ require("lazy").setup({
 
     "APZelos/blamer.nvim",
     "sbdchd/neoformat",
-    "github/copilot.vim",
+    {
+        "github/copilot.vim",
+        -- system `node` is v18 (too old for Copilot); pin to the nvm-installed
+        -- v22 binary directly so it doesn't depend on nvm being sourced in
+        -- whatever environment nvim was launched from.
+        init = function()
+            vim.g.copilot_node_command = vim.fn.expand("~/.nvm/versions/node/v22.23.2/bin/node")
+        end,
+    },
     "sphamba/smear-cursor.nvim",
 }, {
     -- Don't auto-check for plugin updates; run :Lazy when you want to.
